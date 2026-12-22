@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV Launcher</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="bg-overlay"></div>
+
+    <header id="header">
+        <div id="clock"></div>
+        <div id="title">TV Launcher</div>
+    </header>
+
+    <main id="tiles"></main>
+
+    <div id="settings-panel"></div>
+
+    <div id="move-hint">
+        <span>Use LEFT/RIGHT to move tile, ENTER to drop</span>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="js/registry.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/clock.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/settings-screen.js"></script>
+    <script src="js/launcher.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            SettingsScreen.init();
+            LauncherApp.init();
+        });
+    </script>
+</body>
+</html>
