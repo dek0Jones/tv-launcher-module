@@ -123,6 +123,12 @@ var Navigation = (function() {
             case 8:
             case 27:
             case 10009:
+            case 461:
+                // BACK on the launcher screen: exit the module (history.back leaves
+                // the TizenBrew webview page; TV remote BACK also works natively)
+                if (window.history && window.history.length > 1) {
+                    window.history.back();
+                }
                 break;
         }
     }
