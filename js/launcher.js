@@ -91,7 +91,11 @@ var LauncherApp = (function() {
         }
 
         try {
-            if (typeof tizen !== "undefined" && tizen.application) {
+            if (window.TV_LAUNCH_BRIDGE) {
+                // TizenBrew module environment — route through the TV-local bridge
+                fetch(window.TV_LAUNCH_BRIDGE + encodeURIComponent(app.id));
+                showToast("Launching " + app.name + "...");
+            } else if (typeof tizen !== "undefined" && tizen.application) {
                 // Tizen environment — use application API
                 tizen.application.launch(app.id, function(error) {
                     if (error) {
