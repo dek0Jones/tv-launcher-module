@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "description": "Custom launcher landing page for Samsung QN65Q7F",
   "packageType": "mods",
-  "websiteURL": "http://192.168.50.25:8085/",
+  "websiteURL": "http://YOUR_DEVBOX_IP:8085/",
   "main": "dist/userScript.js",
   "author": "qwenagent",
   "serviceFile": "dist/service.js"
