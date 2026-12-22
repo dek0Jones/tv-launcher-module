@@ -1,0 +1,11 @@
+{
+  "name": "@qwenagent/tv-launcher",
+  "appName": "TV Launcher",
+  "version": "1.0.0",
+  "description": "Custom launcher landing page for Samsung QN65Q7F",
+  "packageType": "mods",
+  "websiteURL": "http://192.168.50.25:8085/",
+  "main": "dist/userScript.js",
+  "author": "qwenagent",
+  "serviceFile": "dist/service.js"
+}
