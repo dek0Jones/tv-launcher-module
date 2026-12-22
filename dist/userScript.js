@@ -23,16 +23,20 @@
 
         if (window.LauncherApp && typeof window.LauncherApp.launchApp === "function") {
             window.LauncherApp.launchApp = function (appId) {
+                var d = (typeof window.dbg === "function") ? window.dbg : function (m) { console.log("[TV Launcher]", m); };
+                d("userScript override FIRED for " + appId + " (TV_BRIDGE_OK=" + window.TV_BRIDGE_OK + ")");
                 if (window.TV_BRIDGE_OK) {
                     fetch(window.TV_LAUNCH_BRIDGE + encodeURIComponent(appId))
-                        .then(function (r) { return r.text(); })
-                        .then(function (t) { console.log("bridge said:", t); })
-                        .catch(function (e) { console.error("bridge fetch failed:", e); });
+                        .then(function (r) { d("userScript bridge HTTP " + r.status); return r.text(); })
+                        .then(function (t) { d("userScript bridge said: " + t); })
+                        .catch(function (e) { d("userScript bridge FAILED: " + (e && e.message || e)); });
                 } else {
-                    console.warn("bridge down - cannot launch", appId);
+                    d("userScript: bridge down - cannot launch " + appId);
                 }
             };
-            console.log("TV Launcher: launch wired through bridge");
+            d("TV Launcher: launch wired through bridge");
+        } else {
+            (typeof window.dbg === "function" ? window.dbg : function (m) { console.log("[TV Launcher]", m); })("userScript: LauncherApp.launchApp NOT found at wire time");
         }
     }
 
