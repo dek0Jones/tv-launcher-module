@@ -45,6 +45,15 @@ function launchApp(appId, callback) {
 
 var server = http.createServer(function (req, res) {
     res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "*");
+
+    // Handle CORS preflight (page is served from a different origin than the bridge)
+    if (req.method === "OPTIONS") {
+        res.statusCode = 204;
+        res.end();
+        return;
+    }
 
     if (req.url.indexOf("/launch/") === 0) {
         var key = decodeURIComponent(req.url.slice(8)).toLowerCase();
