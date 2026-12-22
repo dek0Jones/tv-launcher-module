@@ -57,7 +57,8 @@ var server = http.createServer(function (req, res) {
 
     if (req.url.indexOf("/launch/") === 0) {
         var key = decodeURIComponent(req.url.slice(8)).toLowerCase();
-        var appId = APP_IDS[key];
+        // Accept raw app ids (numeric like 111299001912 or org.id) in addition to registry keys
+        var appId = (/^[0-9]+$/.test(key) || key.indexOf(".") !== -1) ? key : APP_IDS[key];
         if (!appId) {
             res.statusCode = 404;
             res.end(JSON.stringify({ error: "unknown app", key: key }));
